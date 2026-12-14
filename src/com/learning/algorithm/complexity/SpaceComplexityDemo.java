@@ -1,4 +1,4 @@
-package com.learning.algorithm;
+package com.learning.algorithm.complexity;
 import java.util.Arrays;
 
 public class SpaceComplexityDemo {

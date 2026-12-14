@@ -1,4 +1,4 @@
-package com.learning.algorithm;
+package com.learning.algorithm.complexity;
 
 public class ComplexityAnalysis {
     // 顺序循环计数

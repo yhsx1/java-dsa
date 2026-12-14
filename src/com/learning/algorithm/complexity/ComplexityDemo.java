@@ -1,4 +1,4 @@
-package com.learning.algorithm;
+package com.learning.algorithm.complexity;
 
 public class ComplexityDemo {
     // 常数复杂度

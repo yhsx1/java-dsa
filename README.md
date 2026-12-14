@@ -1,4 +1,3 @@
-
 # Java 与数据结构算法实战
 
 使用 Java 21 学习常见数据结构、经典算法与 Java 核心技术，为 Java 后端及 OpsAgent 综合项目建立基础。
@@ -23,6 +22,8 @@
 
 ## 3. 工程结构
 
+### 3.1 当前已归档目录
+
 ```text
 java-dsa/
 ├── docs/
@@ -34,25 +35,76 @@ java-dsa/
 │       └── learning/
 │           ├── Main.java
 │           └── algorithm/
-│               ├── ComplexityDemo.java
-│               ├── ComplexityAnalysis.java
-│               ├── ComplexityCases.java
-│               ├── SpaceComplexityDemo.java
-│               └── AlertStatistics.java
+│               └── complexity/
+│                   ├── ComplexityDemo.java
+│                   ├── ComplexityAnalysis.java
+│                   ├── ComplexityCases.java
+│                   ├── SpaceComplexityDemo.java
+│                   └── AlertStatistics.java
 ├── .gitignore
 └── README.md
 ```
 
-源码按需在 `src/com/learning/` 下建立以下软件包：
+后续软件包及源码文件根据实际学习任务逐步建立，不提前创建空目录。
 
-| 软件包 | 用途 |
-|---|---|
-| algorithm | 算法原理与算法实现 |
-| datastructure | 数据结构手写实现 |
-| leetcode | LeetCode 题目实现 |
-| javacore | Java 核心知识实验 |
+### 3.2 软件包组织规范
 
-编译产物统一存放在 `out/` 等构建输出目录，不纳入 Git 版本管理。
+采用功能分类与知识专题子包相结合的组织方式。
+
+源码统一位于 `src/com/learning/` 下。
+
+| 软件包 | 用途 | 子包示例 |
+|---|---|---|
+| algorithm | 算法原理与经典算法实现 | complexity、sorting、binarysearch、dp |
+| datastructure | 数据结构手写实现 | array、linkedlist、hashtable、tree |
+| leetcode | LeetCode 题目实现 | array、matrix、hash、twopointers |
+| javacore | Java 核心知识实验 | oop、generics、collections、concurrency |
+
+软件包使用具有实际含义的全小写英文名称，不使用学习日期或专题编号命名。
+
+例如：
+
+- `com.learning.algorithm.complexity`
+- `com.learning.datastructure.array`
+- `com.learning.leetcode.matrix`
+- `com.learning.javacore.collections`
+
+专题编号及任务完成状态统一由学习管理文档维护。
+
+### 3.3 源码命名规范
+
+数据结构、算法及 Java 核心知识实验使用具有明确含义的类名，遵循 Java 大驼峰命名规范。
+
+例如：
+
+- `ArrayOperations.java`
+- `DynamicIntArray.java`
+- `QuickSort.java`
+- `BinarySearch.java`
+- `ArrayListDemo.java`
+
+LeetCode 源码采用 `L题号_英文题名.java` 的形式，题号不足四位时在前面补零。
+
+例如：
+
+- `L0001_TwoSum.java`
+- `L0048_RotateImage.java`
+- `L0189_RotateArray.java`
+
+同一道题原则上在同一个类中维护不同解法，不重复建立源码文件。
+
+本地源码使用具有唯一性的类名，提交 LeetCode 平台时按照平台要求调整类名及方法签名。
+
+### 3.4 工程管理规范
+
+- 当前工程保持轻量 Java 工程结构。
+- 按实际学习需求建立软件包及源码文件。
+- 暂不引入 Maven、Gradle 等构建工具。
+- 使用各实验类的 `main` 方法开展独立实践及测试。
+- 编译产物统一存放在 `out/` 等构建输出目录。
+- IDE 本地配置及编译产物不纳入 Git 版本管理。
+- 按有效学习成果进行 Git 提交，不要求每日提交。
+- 不重复维护源码、测试及学习记录。
 
 ## 4. 源码导航
 
@@ -60,11 +112,11 @@ java-dsa/
 
 | 单元 | 实验源码 | 主要内容 |
 |---|---|---|
-| A01-S01 | [ComplexityDemo.java](src/com/learning/algorithm/ComplexityDemo.java) | 基本操作计数与渐进复杂度 |
-| A01-S02 | [ComplexityAnalysis.java](src/com/learning/algorithm/ComplexityAnalysis.java) | 顺序、三角形、对数及线性对数复杂度 |
-| A01-S03 | [ComplexityCases.java](src/com/learning/algorithm/ComplexityCases.java) | 最好、最坏、平均及均摊复杂度 |
-| A01-S04 | [SpaceComplexityDemo.java](src/com/learning/algorithm/SpaceComplexityDemo.java) | 辅助空间、原地反转及递归调用栈 |
-| A01-S05 | [AlertStatistics.java](src/com/learning/algorithm/AlertStatistics.java) | 告警区间查询、累计数据及时间空间权衡 |
+| A01-S01 | [ComplexityDemo.java](src/com/learning/algorithm/complexity/ComplexityDemo.java) | 基本操作计数与渐进复杂度 |
+| A01-S02 | [ComplexityAnalysis.java](src/com/learning/algorithm/complexity/ComplexityAnalysis.java) | 顺序、三角形、对数及线性对数复杂度 |
+| A01-S03 | [ComplexityCases.java](src/com/learning/algorithm/complexity/ComplexityCases.java) | 最好、最坏、平均及均摊复杂度 |
+| A01-S04 | [SpaceComplexityDemo.java](src/com/learning/algorithm/complexity/SpaceComplexityDemo.java) | 辅助空间、原地反转及递归调用栈 |
+| A01-S05 | [AlertStatistics.java](src/com/learning/algorithm/complexity/AlertStatistics.java) | 告警区间查询、累计数据及时间空间权衡 |
 
 具体任务完成状态与验收结果统一记录在 [progress.md](docs/progress.md)。
 
@@ -75,14 +127,16 @@ java-dsa/
 以 A01 综合实验为例：
 
 ```powershell
-cd E:\Java\java-dsa
+Set-Location E:\Java\java-dsa
 
-javac -encoding UTF-8 -d out src/com/learning/algorithm/AlertStatistics.java
+javac -encoding UTF-8 -d out src/com/learning/algorithm/complexity/AlertStatistics.java
 
-java -cp out com.learning.algorithm.AlertStatistics
+java -cp out com.learning.algorithm.complexity.AlertStatistics
 ```
 
 其他实验类可替换对应的源文件路径及全限定类名。
+
+编译输出目录不纳入 Git 版本管理。
 
 ## 6. 相关工程
 

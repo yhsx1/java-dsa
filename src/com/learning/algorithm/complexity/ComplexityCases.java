@@ -1,4 +1,4 @@
-package com.learning.algorithm;
+package com.learning.algorithm.complexity;
 
 public class ComplexityCases {
     // 顺序查找比较次数
