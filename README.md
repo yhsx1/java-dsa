@@ -12,6 +12,22 @@
 - [学习总进度](docs/progress.md)
 - [Hot 100 完整题单及复习记录](docs/leetcode.md)
 
+### 1.1 当前学习成果
+
+| 项目 | 当前成果 |
+|---|---|
+| 数据结构与算法专题 | 2/18 |
+| Java 核心专题 | 0/9，已完成部分前置知识补充 |
+| Hot 100 实际 AC | 4/100 |
+| 正式实验及算法类 | 12 个 |
+| 累计代码审查 | CR118/118 PASS |
+| 累计运行测试 | TC141/141 PASS |
+| 当前下一专题 | A03 字符串 |
+
+A01 时间与空间复杂度、A02 数组与动态数组已完成正式验收及 Git 归档。
+
+具体任务状态及复习需求以学习管理文档为准。
+
 ## 2. 开发环境
 
 - 操作系统：Windows
@@ -34,13 +50,27 @@ java-dsa/
 │   └── com/
 │       └── learning/
 │           ├── Main.java
-│           └── algorithm/
-│               └── complexity/
-│                   ├── ComplexityDemo.java
-│                   ├── ComplexityAnalysis.java
-│                   ├── ComplexityCases.java
-│                   ├── SpaceComplexityDemo.java
-│                   └── AlertStatistics.java
+│           ├── algorithm/
+│           │   └── complexity/
+│           │       ├── ComplexityDemo.java
+│           │       ├── ComplexityAnalysis.java
+│           │       ├── ComplexityCases.java
+│           │       ├── SpaceComplexityDemo.java
+│           │       └── AlertStatistics.java
+│           ├── datastructure/
+│           │   └── array/
+│           │       ├── ArrayOperations.java
+│           │       └── DynamicIntArray.java
+│           ├── javacore/
+│           │   └── collections/
+│           │       └── ArrayListDemo.java
+│           └── leetcode/
+│               ├── array/
+│               │   └── L0189_RotateArray.java
+│               └── matrix/
+│                   ├── L0048_RotateImage.java
+│                   ├── L0054_SpiralMatrix.java
+│                   └── L0073_SetMatrixZeroes.java
 ├── .gitignore
 └── README.md
 ```
@@ -118,23 +148,47 @@ LeetCode 源码采用 `L题号_英文题名.java` 的形式，题号不足四位
 | A01-S04 | [SpaceComplexityDemo.java](src/com/learning/algorithm/complexity/SpaceComplexityDemo.java) | 辅助空间、原地反转及递归调用栈 |
 | A01-S05 | [AlertStatistics.java](src/com/learning/algorithm/complexity/AlertStatistics.java) | 告警区间查询、累计数据及时间空间权衡 |
 
+### A02：数组与动态数组
+
+| 单元 | 实验源码 | 主要内容 |
+|---|---|---|
+| A02-S01 | [ArrayOperations.java](src/com/learning/datastructure/array/ArrayOperations.java) | 固定容量数组、查找、修改、插入及删除 |
+| A02-S02 | [DynamicIntArray.java](src/com/learning/datastructure/array/DynamicIntArray.java) | 动态数组封装、自动扩容、异常处理及均摊复杂度 |
+| A02-S03 | [ArrayListDemo.java](src/com/learning/javacore/collections/ArrayListDemo.java) | 泛型、包装类、集合筛选、删除及替换 |
+| A02-S04 | [L0189_RotateArray.java](src/com/learning/leetcode/array/L0189_RotateArray.java) | 循环下标映射与轮转数组 |
+| A02-S05 | [L0073_SetMatrixZeroes.java](src/com/learning/leetcode/matrix/L0073_SetMatrixZeroes.java) | 行列标记及原矩阵修改 |
+| A02-S05 | [L0054_SpiralMatrix.java](src/com/learning/leetcode/matrix/L0054_SpiralMatrix.java) | 矩阵边界控制及螺旋遍历 |
+| A02-S05 | [L0048_RotateImage.java](src/com/learning/leetcode/matrix/L0048_RotateImage.java) | 矩阵转置、左右反转及原地旋转 |
+
+A02-S06 完成专题总结、复杂度复习及后续复习任务整理，不单独新增源码。
+
 具体任务完成状态与验收结果统一记录在 [progress.md](docs/progress.md)。
 
 ## 5. 编译与运行
 
 可以通过 IntelliJ IDEA 直接运行各实验类的 `main` 方法，也可以使用 PowerShell 编译运行。
 
-以 A01 综合实验为例：
+以 A02 动态数组实验为例：
 
 ```powershell
 Set-Location E:\Java\java-dsa
 
-javac -encoding UTF-8 -d out src/com/learning/algorithm/complexity/AlertStatistics.java
+javac -encoding UTF-8 -d out src/com/learning/datastructure/array/DynamicIntArray.java
 
-java -cp out com.learning.algorithm.complexity.AlertStatistics
+java -cp out com.learning.datastructure.array.DynamicIntArray
+```
+
+以 LeetCode 48 旋转图像为例：
+
+```powershell
+javac -encoding UTF-8 -d out src/com/learning/leetcode/matrix/L0048_RotateImage.java
+
+java -cp out com.learning.leetcode.matrix.L0048_RotateImage
 ```
 
 其他实验类可替换对应的源文件路径及全限定类名。
+
+LeetCode 源码中的 `main` 方法用于本地测试，提交平台时只保留核心算法及必要辅助方法。
 
 编译输出目录不纳入 Git 版本管理。
 
